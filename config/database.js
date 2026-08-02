@@ -2,44 +2,55 @@ require("dotenv").config();
 
 const mongoose = require("mongoose");
 const { Sequelize } = require("sequelize");
+const pg = require("pg");
 
-// PostgreSQL connection
+if (!process.env.MONGODB_URI) {
+  throw new Error("MONGODB_URI is missing.");
+}
+
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is missing.");
+}
+
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: "postgres",
+
+  // Explicitly load pg so Vercel includes it in the function bundle.
+  dialectModule: pg,
+
   logging: false,
 
-  dialectOptions:
-    process.env.NODE_ENV === "production"
-      ? {
-          ssl: {
-            require: true,
-            rejectUnauthorized: false,
-          },
-        }
-      : {},
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false,
+    },
+  },
+
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000,
+  },
 });
 
-// MongoDB connection
 async function connectMongoDB() {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log("MongoDB connected successfully");
   } catch (error) {
-    console.error("MongoDB connection error:", error.message);
+    console.error("MongoDB connection failed:", error.message);
     throw error;
   }
 }
 
-// PostgreSQL connection test
 async function connectPostgreSQL() {
   try {
     await sequelize.authenticate();
     console.log("PostgreSQL connected successfully");
-
-    await sequelize.sync();
-    console.log("PostgreSQL tables synchronized");
   } catch (error) {
-    console.error("PostgreSQL connection error:", error.message);
+    console.error("PostgreSQL connection failed:", error.message);
     throw error;
   }
 }
