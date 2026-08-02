@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="form-page">
+    <section class="task-form-card">
+      <div class="form-heading">
+        <span class="eyebrow">Update task</span>
+        <h1>Edit Task</h1>
+
+        <p>
+          Modify the task information below.
+        </p>
+      </div>
+
+      <% if (error) { %>
+        <div class="message error-message">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form
+        method="POST"
+        action="/tasks/edit/<%= task.id %>"
+        class="task-form"
+      >
+        <div class="form-group">
+          <label for="title">Task title</label>
+
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="<%= task.title %>"
+            maxlength="200"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            maxlength="2000"
+          ><%= task.description || '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate">Due date</label>
+
+          <input
+            type="date"
+            id="dueDate"
+            name="dueDate"
+            value="<%= formattedDueDate %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+
+          <select id="status" name="status">
+            <option
+              value="pending"
+              <%= task.status === "pending" ? "selected" : "" %>
+            >
+              Pending
+            </option>
+
+            <option
+              value="completed"
+              <%= task.status === "completed" ? "selected" : "" %>
+            >
+              Completed
+            </option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary-button">
+            Save Changes
+          </button>
+
+          <a href="/tasks" class="button cancel-button">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

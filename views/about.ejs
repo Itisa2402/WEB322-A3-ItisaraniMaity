@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Me</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+
+    <style>
+        body{
+            background:#f6f5f2;
+        }
+
+        .about-card{
+            background:white;
+            border-radius:30px;
+            box-shadow:0 15px 40px rgba(0,0,0,.06);
+        }
+
+        .profile-img{
+            border-radius:25px;
+            object-fit:cover;
+            width:100%;
+            max-width:360px;
+        }
+
+        .tag{
+            display:inline-block;
+            padding:8px 18px;
+            border-radius:999px;
+            background:#eef5ff;
+            color:#2563eb;
+            font-weight:600;
+            margin:5px;
+        }
+
+        .section-title{
+            font-size:2.5rem;
+            font-weight:700;
+            margin-bottom:15px;
+        }
+
+        p{
+            line-height:1.9;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<%- include('partials/navbar') %>
+
+<div class="max-w-7xl mx-auto px-6 py-12">
+
+    <div class="about-card p-10 lg:p-16">
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- LEFT -->
+
+            <div class="text-center">
+
+                <img
+                    src="/images/me.jpeg"
+                    alt="Profile"
+                    class="profile-img mx-auto shadow-xl"
+                >
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div>
+
+                <span class="badge badge-primary badge-lg">
+                    <strong>About Me</strong>
+                </span>
+
+                <h1 class="section-title mt-5">
+                    Hi, I'm Itisarani Maity 👋
+                </h1>
+
+                <p class="text-lg text-gray-600">
+
+                    I am currently a student at
+                    <strong>Seneca Polytechnic</strong>
+                    studying Computer Programming and Analysis.
+                    My interests include web development,
+                    software engineering, user interface design,
+                    and building applications that solve real-world problems.
+
+                </p>
+
+                <p class="mt-6 text-gray-600">
+
+                    This Climate Solutions Explorer was developed as part of my
+                    <strong>WEB322 Assignment 2</strong>.
+                    The objective of the project was to build a dynamic
+                    Express.js web application using Node.js,
+                    EJS templates, routing, promises,
+                    and external climate solution data.
+
+                    Throughout this assignment, I focused on creating
+                    a clean, responsive, and user-friendly interface while
+                    keeping the application fully functional according to the
+                    assignment requirements.
+
+                </p>
+
+                <p class="mt-6 text-gray-600">
+
+                    Besides programming, I enjoy learning about
+                    emerging technologies,
+                    artificial intelligence,
+                    logistics,
+                    digital business,
+                    and sustainability.
+                    I enjoy creating modern websites that are both visually
+                    appealing and easy to use.
+
+                </p>
+
+                <div class="mt-10">
+
+                    <span class="tag">Node.js</span>
+
+                    <span class="tag">Express.js</span>
+
+                    <span class="tag">JavaScript</span>
+
+                    <span class="tag">HTML</span>
+
+                    <span class="tag">CSS</span>
+
+                    <span class="tag">Tailwind CSS</span>
+
+                    <span class="tag">EJS</span>
+
+                    <span class="tag">Responsive Design</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

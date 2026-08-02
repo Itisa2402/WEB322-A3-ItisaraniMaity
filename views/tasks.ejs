@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">Task collection</span>
+        <h1>My Tasks</h1>
+
+        <p>
+          View, update and manage all tasks connected to your account.
+        </p>
+      </div>
+
+      <a href="/tasks/add" class="button primary-button">
+        Add New Task
+      </a>
+    </section>
+
+    <% if (tasks.length === 0) { %>
+      <section class="empty-state">
+        <h2>You have no tasks yet</h2>
+
+        <p>
+          Create your first task to begin organizing your work.
+        </p>
+
+        <a href="/tasks/add" class="button primary-button">
+          Create First Task
+        </a>
+      </section>
+    <% } else { %>
+      <section class="task-grid">
+        <% tasks.forEach(task => { %>
+          <article
+            class="task-card <%= task.status === 'completed'
+              ? 'completed-task'
+              : '' %>"
+          >
+            <div class="task-card-top">
+              <span class="status-badge <%= task.status %>">
+                <%= task.status %>
+              </span>
+
+              <span class="task-number">
+                Task #<%= task.id %>
+              </span>
+            </div>
+
+            <h2><%= task.title %></h2>
+
+            <p class="task-description">
+              <%= task.description || "No description provided." %>
+            </p>
+
+            <div class="task-information">
+              <p>
+                <strong>Due date:</strong>
+
+                <% if (task.dueDate) { %>
+                  <%= new Date(task.dueDate).toLocaleDateString(
+                    "en-CA",
+                    {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric"
+                    }
+                  ) %>
+                <% } else { %>
+                  No due date
+                <% } %>
+              </p>
+            </div>
+
+            <div class="task-actions">
+              <a
+                href="/tasks/edit/<%= task.id %>"
+                class="button edit-button"
+              >
+                Edit
+              </a>
+
+              <form
+                method="POST"
+                action="/tasks/status/<%= task.id %>"
+              >
+                <button
+                  type="submit"
+                  class="button status-button"
+                >
+                  <%= task.status === "completed"
+                    ? "Mark Incomplete"
+                    : "Mark Complete" %>
+                </button>
+              </form>
+
+              <form
+                method="POST"
+                action="/tasks/delete/<%= task.id %>"
+                onsubmit="return confirm('Delete this task?');"
+              >
+                <button
+                  type="submit"
+                  class="button delete-button"
+                >
+                  Delete
+                </button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="error-page">
+    <section class="error-card">
+      <span class="error-code">404</span>
+
+      <h1><%= title %></h1>
+
+      <p>
+        <%= message || "The requested page could not be found." %>
+      </p>
+
+      <a
+        href="<%= user ? '/dashboard' : '/' %>"
+        class="button primary-button"
+      >
+        Return Home
+      </a>
+    </section>
+  </main>
+</body>
+</html>

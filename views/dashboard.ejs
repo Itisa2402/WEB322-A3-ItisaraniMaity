@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">Your workspace</span>
+        <h1>Welcome, <%= user.username %>!</h1>
+
+        <p>
+          Review your task statistics and manage your work.
+        </p>
+      </div>
+
+      <a href="/tasks/add" class="button primary-button">
+        Add New Task
+      </a>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total Tasks</span>
+        <strong><%= totalTasks %></strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Pending Tasks</span>
+        <strong><%= pendingTasks %></strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Completed Tasks</span>
+        <strong><%= completedTasks %></strong>
+      </article>
+    </section>
+
+    <section class="dashboard-panel">
+      <div>
+        <h2>Manage your tasks</h2>
+
+        <p>
+          Create tasks, assign due dates and update their completion
+          status.
+        </p>
+      </div>
+
+      <a href="/tasks" class="button primary-button">
+        View My Tasks
+      </a>
+    </section>
+
+    <section class="account-panel">
+      <h2>Account Information</h2>
+
+      <div class="account-details">
+        <p>
+          <strong>Username:</strong>
+          <%= user.username %>
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <%= user.email %>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

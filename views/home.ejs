@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+
+  <main class="home-page">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Simple Task Management</span>
+
+        <h1>Organize your work and complete tasks on time.</h1>
+
+        <p>
+          Create an account, manage your personal tasks, set due
+          dates and track what you have completed.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/register" class="button primary-button">
+            Create Account
+          </a>
+
+          <a href="/login" class="button secondary-button">
+            Login
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <article class="feature-card">
+        <h2>Create Tasks</h2>
+        <p>
+          Add task titles, descriptions, due dates and status
+          information.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Track Progress</h2>
+        <p>
+          View your pending and completed tasks from one dashboard.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <h2>Private Account</h2>
+        <p>
+          Each user can only view and manage tasks associated with
+          their account.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      WEB322 Assignment 3 — Itisarani Maity
+    </p>
+  </footer>
+</body>
+</html>
