@@ -32,6 +32,25 @@ const {
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+// Vercel runs the application behind a secure reverse proxy.
+app.set("trust proxy", 1);
+
+// client-sessions specifically checks req.connection.proxySecure.
+app.use((req, res, next) => {
+  const forwardedProto = req.headers["x-forwarded-proto"];
+
+  const isSecureRequest =
+    req.secure ||
+    (typeof forwardedProto === "string" &&
+      forwardedProto.split(",")[0].trim() === "https");
+
+  if (isSecureRequest && req.connection) {
+    req.connection.proxySecure = true;
+  }
+
+  next();
+});
+
 // EJS configuration
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
